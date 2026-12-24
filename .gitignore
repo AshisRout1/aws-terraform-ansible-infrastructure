@@ -1,0 +1,17 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+.env
+*.pem
+*.key
+ansible/inventory/*.yml
+ansible/inventory/*.yaml
+!ansible/inventory/example.yml
+

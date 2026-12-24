@@ -1,0 +1,24 @@
+---
+- name: Configure the selected Amazon Linux web host
+  hosts: web
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Confirm supported operating system family
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family == "RedHat"
+        fail_msg: "This example expects Amazon Linux or another RedHat-family host."
+
+    - name: Install nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Enable and start nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
