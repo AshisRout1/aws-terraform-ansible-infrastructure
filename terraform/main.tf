@@ -3,7 +3,7 @@ locals {
     Project   = var.project_name
     ManagedBy = "Terraform"
   }
-}
+} 
 
 module "network" {
   source = "./modules/vpc"
